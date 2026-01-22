@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<flowchart name="Proceso_Ordenes_de_Trabajo_Tecnico">
+
+    <start id="S1">
+        <description>Inicio del turno del técnico</description>
+    </start>
+
+    <process id="P1">
+        <description>
+            Programador de mantenimiento envía tabla de órdenes de trabajo asignadas
+            por grupo de WhatsApp
+        </description>
+    </process>
+
+    <process id="P2">
+        <description>
+            Técnico se reúne con el turno anterior para verificar actividades correctivas pendientes
+        </description>
+    </process>
+
+    <decision id="D1">
+        <question>¿Hay actividades correctivas pendientes?</question>
+    </decision>
+
+    <process id="P3">
+        <description>
+            Técnico cierra la actividad correctiva pendiente del turno anterior
+        </description>
+    </process>
+
+    <process id="P4">
+        <description>
+            Técnico continúa con las órdenes de trabajo planeadas para su turno
+        </description>
+    </process>
+
+    <process id="P5">
+        <description>
+            Técnico alista herramientas y repuestos necesarios para la intervención
+        </description>
+    </process>
+
+    <process id="P6">
+        <description>
+            Técnico solicita el equipo a producción
+        </description>
+    </process>
+
+    <process id="P7">
+        <description>
+            Técnico recibe el equipo a intervenir
+        </description>
+    </process>
+
+    <process id="P8">
+        <description>
+            Técnico realiza la intervención correspondiente a la orden de trabajo
+        </description>
+    </process>
+
+    <decision id="D2">
+        <question>¿Se terminó la orden de trabajo?</question>
+    </decision>
+
+    <process id="P9">
+        <description>
+            Técnico reporta orden terminada en la bitácora de fin de turno por WhatsApp
+        </description>
+    </process>
+
+    <process id="P10">
+        <description>
+            Técnico reporta por WhatsApp que no terminó la orden e indica las razones
+        </description>
+    </process>
+
+    <process id="P11">
+        <description>
+            Programador de mantenimiento revisa el informe y programa una nueva orden de trabajo
+        </description>
+    </process>
+
+    <decision id="D3">
+        <question>¿Producción requiere trabajo adicional?</question>
+    </decision>
+
+    <decision id="D4">
+        <question>
+            ¿El técnico cuenta con herramientas, repuestos y condiciones de seguridad?
+        </question>
+    </decision>
+
+    <process id="P12">
+        <description>
+            Técnico ejecuta el trabajo adicional y lo reporta en la bitácora por WhatsApp
+        </description>
+    </process>
+
+    <process id="P13">
+        <description>
+            Técnico reporta la novedad por WhatsApp
+            y el programador genera una nueva orden de trabajo
+        </description>
+    </process>
+
+    <process id="P14">
+        <description>
+            Técnico cierra la orden de trabajo y lo reporta por WhatsApp
+        </description>
+    </process>
+
+    <process id="P15">
+        <description>
+            Técnico realiza pruebas previas al arranque de la máquina
+        </description>
+    </process>
+
+    <decision id="D5">
+        <question>¿La máquina funciona correctamente?</question>
+    </decision>
+
+    <process id="P16">
+        <description>
+            Técnico corrige fallas, entrega la máquina a producción
+            y reporta novedades en la bitácora por WhatsApp
+        </description>
+    </process>
+
+    <process id="P17">
+        <description>
+            Técnico entrega la máquina a producción
+        </description>
+    </process>
+
+    <process id="P18">
+        <description>
+            Técnico reporta actividades abiertas y cerradas
+            e informa el cierre de cada orden de trabajo por WhatsApp
+        </description>
+    </process>
+
+    <end id="E1">
+        <description>Fin del proceso del turno</description>
+    </end>
+
+    <!-- Flujo -->
+    <flow from="S1" to="P1"/>
+    <flow from="P1" to="P2"/>
+    <flow from="P2" to="D1"/>
+
+    <flow from="D1" answer="SI" to="P3"/>
+    <flow from="P3" to="P4"/>
+
+    <flow from="D1" answer="NO" to="P4"/>
+    <flow from="P4" to="P5"/>
+    <flow from="P5" to="P6"/>
+    <flow from="P6" to="P7"/>
+    <flow from="P7" to="P8"/>
+
+    <flow from="P8" to="D2"/>
+
+    <flow from="D2" answer="SI" to="P9"/>
+    <flow from="D2" answer="NO" to="P10"/>
+    <flow from="P10" to="P11"/>
+
+    <flow from="P9" to="D3"/>
+
+    <flow from="D3" answer="NO" to="P14"/>
+    <flow from="D3" answer="SI" to="D4"/>
+
+    <flow from="D4" answer="SI" to="P12"/>
+    <flow from="D4" answer="NO" to="P13"/>
+
+    <flow from="P12" to="P15"/>
+    <flow from="P14" to="P15"/>
+
+    <flow from="P15" to="D5"/>
+
+    <flow from="D5" answer="SI" to="P17"/>
+    <flow from="D5" answer="NO" to="P16"/>
+
+    <flow from="P16" to="P18"/>
+    <flow from="P17" to="P18"/>
+    <flow from="P18" to="E1"/>
+
+</flowchart>
